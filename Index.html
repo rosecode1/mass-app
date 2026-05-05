@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login UI</title>
+<link rel="icon" href="Images/logo.png">
+</head>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Inter;
+  font-weight:550;
+  color:#252525;
+}
+
+body{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(135deg, #f0fdf4, #ecfdf5, #f6f7f9);
+  overflow:hidden;
+  position:relative;
+}
+
+/* CARD */
+.card{
+  width:360px;
+  background:#fff;
+  padding:30px 25px;
+  border-radius:16px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+  text-align:center;
+  position:relative;
+}
+
+/* LOGO */
+.logo{
+  width:60px;
+  height:60px;
+  background:#d9ffeb;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto 15px;
+  font-weight:600;
+  color:#0fa958;
+  overflow:hidden;
+  position:relative;
+}
+#logoimg{
+  position: absolute;
+  height: 65%;
+  width: auto;
+  filter: contrast(.5) brightness(4)saturate(0);
+}
+/* TITLE */
+h2{
+  font-size: 23px;
+  font-weight: 650;
+  margin-bottom:5px;
+}
+
+.sub{
+  font-size:13px;
+  color:#5f5f5f;
+  margin-bottom:25px;
+  font-weight: 400;
+}
+
+/* LABEL */
+.label{
+  text-align:left;
+  font-size:13px;
+  margin-bottom:5px;
+  color:#444;
+}
+
+.field{
+  text-align:left;
+  margin-bottom:15px;
+}
+
+.input-box{
+  position: relative;
+}
+
+.input-box input{
+  width:100%;
+  padding:12px 42px; /* space for icons */
+  border:2px solid #ade9c6;
+  border-radius:8px;
+  outline:none;
+  font-weight:400;
+  font-size:14px;
+  background:#fff;
+}
+
+.input-box input:focus{
+  border-color:#7adda3;
+  box-shadow:0 0 10px rgba(39,224,107,0.2);
+}
+
+/* ICONS */
+.icon{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  display:flex;
+}
+
+.icon.left{
+  left:12px;
+}
+
+.icon.right{
+  right:12px;
+  cursor:pointer;
+}
+
+.icon svg{
+  width:18px;
+  height:18px;
+  color:#9ca3af;
+}
+/* hide one icon initially */
+#eyeClosed{
+  display:none;
+}
+
+/* smooth icon animation */
+.icon svg{
+  width:18px;
+  height:18px;
+  stroke: grey;
+  transition:0.2s ease;
+}
+
+.icon.right:hover svg{
+  stroke:#16a34a;
+}
+/* BUTTON */
+.btn{
+  width:100%;
+  padding:12px;
+  background:#16a34a;
+  border:none;
+  color:#fff;
+  font-weight:500;
+  border-radius:10px;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+.btn:hover{
+  background:#14863d;
+}
+
+/* LINKS */
+.forgot{
+  display:block;
+  margin-top:15px;
+  font-size:13px;
+  color:#16a34a;
+  text-decoration:none;
+}
+
+.forgot:hover{
+  text-decoration:underline;
+}
+
+/* FOOT TEXT */
+.footer{
+  margin-top:20px;
+  font-size:12px;
+  color:#888;
+  font-weight: 400;
+}
+.input-box input[type="number"]{
+  padding-right: 12px; /* give space for arrows + icon */
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  
+  <div class="logo"><img src="Images/logo.png" id="logoimg"></div>
+
+  <h2>Welcome Back</h2>
+  <div class="sub">Sign in to your mess account</div>
+   
+<!-- MESS NUMBER -->
+<div class="field">
+  <div class="label">Mess Number</div>
+  
+  <div class="input-box">
+    <span class="icon left">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+        d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.25a8.25 8.25 0 0 1 15 0"/>
+      </svg>
+    </span>
+
+    <input type="number" placeholder="Enter your mess number">
+  </div>
+</div>
+
+<div class="field">
+  <div class="label">Password</div>
+
+  <div class="input-box">
+    <!-- LOCK ICON -->
+    <span class="icon left">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+        d="M16.5 10.5V7.875a4.125 4.125 0 1 0-8.25 0V10.5M5.625 10.5h12.75v9.75H5.625z"/>
+      </svg>
+    </span>
+
+    <!-- INPUT -->
+    <input id="password" type="password" placeholder="Enter your password">
+
+    <!-- EYE TOGGLE -->
+    <span class="icon right" id="togglePassword">
+      <!-- EYE OPEN -->
+      <svg id="eyeOpen" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+        d="M2.25 12s3.75-6.75 9.75-6.75S21.75 12 21.75 12s-3.75 6.75-9.75 6.75S2.25 12 2.25 12z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </svg>
+
+      <!-- EYE CLOSED -->
+      <svg id="eyeClosed" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+        d="M3 3l18 18M10.584 10.587A3 3 0 0013.414 13.42M9.88 5.07A9.77 9.77 0 0112 4.5c6 0 9.75 7.5 9.75 7.5a13.57 13.57 0 01-2.374 3.186M6.61 6.61A13.526 13.526 0 002.25 12s3.75 7.5 9.75 7.5a9.77 9.77 0 005.39-1.61"/>
+      </svg>
+    </span>
+  </div>
+</div>
+
+  <button class="btn">Sign In</button>
+
+  <a href="#" class="forgot">Forgot Password?</a>
+
+  <div class="footer">
+    Default credentials: Any Mess Number with password <br>
+    "defaultpass123"
+  </div>
+
+</div>
+<script>
+const toggle = document.getElementById("togglePassword");
+const password = document.getElementById("password");
+
+const eyeOpen = document.getElementById("eyeOpen");
+const eyeClosed = document.getElementById("eyeClosed");
+
+toggle.addEventListener("click", () => {
+  if(password.type === "password"){
+    password.type = "text";
+    
+    eyeOpen.style.display = "none";
+    eyeClosed.style.display = "block";
+  } else {
+    password.type = "password";
+    
+    eyeOpen.style.display = "block";
+    eyeClosed.style.display = "none";
+  }
+});
+</script>
+</body>
+</html>
